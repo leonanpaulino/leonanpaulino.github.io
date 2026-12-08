@@ -1,0 +1,943 @@
+/* Conteudo das paginas: capa, rosto, ficha, sumario, capitulos, obras, contato, contracapa
+   e as marcas da caneta de revisao. Unidades em cqi = % da largura da pagina. */
+
+.page__body p {
+    margin: 0 0 .9em;
+    hyphens: auto;
+    text-wrap: pretty;
+}
+
+/* pre-visualizacao do editor: pagina com texto demais (vai ficar cortada) */
+.is-overflow .page__body {
+    outline: 2px dashed var(--pen);
+    outline-offset: 1.5cqi;
+}
+
+.is-overflow::after {
+    content: 'texto demais nesta página';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2cqi;
+    z-index: 5;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-size: 4.5cqi;
+    color: var(--pen);
+}
+
+/* corpo em coluna pra empurrar um bloco pro pe da pagina */
+.page__body--flow {
+    display: flex;
+    flex-direction: column;
+}
+
+.push-bottom {
+    margin-top: auto !important;
+}
+
+/* Caneta de revisao */
+
+.pen-note {
+    display: inline-block;
+    font-family: var(--font-hand);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--pen);
+    transform: rotate(-4deg);
+}
+
+/* correcao: risca o errado e escreve o certo por cima, quando a pagina abre */
+.pen-fix {
+    --strike-angle: -8deg;
+    position: relative;
+    display: inline-block;
+}
+
+.pen-fix--slash {
+    --strike-angle: -62deg;
+}
+
+.pen-fix del {
+    position: relative;
+    text-decoration: none;
+}
+
+.pen-fix del::after {
+    content: '';
+    position: absolute;
+    left: -.1em;
+    right: -.1em;
+    top: 52%;
+    height: max(1px, .07em);
+    border-radius: 1em;
+    background: var(--pen);
+    transform: rotate(var(--strike-angle)) scaleX(0);
+}
+
+.pen-fix ins {
+    position: absolute;
+    left: 50%;
+    bottom: 70%;
+    font-family: var(--font-hand);
+    font-size: 1.2em;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--pen);
+    text-decoration: none;
+    white-space: nowrap;
+    transform: translateX(-50%) rotate(-6deg);
+    clip-path: inset(0 100% 0 0);
+}
+
+.is-visible .pen-fix del::after {
+    animation: pen-strike .35s .7s cubic-bezier(.5, 0, .3, 1) forwards;
+}
+
+.is-visible .pen-fix ins {
+    animation: pen-write .45s 1.05s ease-out forwards;
+}
+
+/* nome do Leonan circulado no expediente */
+.circled {
+    position: relative;
+    white-space: nowrap;
+    color: var(--ink);
+}
+
+.circled__mark {
+    position: absolute;
+    left: -8%;
+    top: -38%;
+    width: 116%;
+    height: 176%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.circled__mark path {
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 1.4px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.is-visible .circled__mark path {
+    animation: pen-draw .9s 1s ease-in-out forwards;
+}
+
+/* lista com check de caneta */
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 1.4em 0 0;
+}
+
+.checklist li {
+    position: relative;
+    padding-left: 1.7em;
+    margin: 0 0 .45em;
+}
+
+.checklist li::before {
+    content: '';
+    position: absolute;
+    left: .1em;
+    top: .15em;
+    width: 1.05em;
+    height: 1.05em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23b23a2b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 10.5c2 1.2 3.4 3 4.4 5.2C9.6 9.8 13 5.3 18 2.5'/%3E%3C/svg%3E") no-repeat center / contain;
+    clip-path: inset(0 100% 0 0);
+}
+
+.is-visible .checklist li::before {
+    animation: pen-write .35s ease-out forwards;
+}
+
+.is-visible .checklist li:nth-child(1)::before { animation-delay: .5s; }
+.is-visible .checklist li:nth-child(2)::before { animation-delay: .75s; }
+.is-visible .checklist li:nth-child(3)::before { animation-delay: 1s; }
+.is-visible .checklist li:nth-child(4)::before { animation-delay: 1.25s; }
+
+@keyframes pen-strike {
+    to { transform: rotate(var(--strike-angle)) scaleX(1); }
+}
+
+@keyframes pen-write {
+    to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes pen-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* sem animacao: tudo ja aparece corrigido */
+@media (prefers-reduced-motion: reduce) {
+    .pen-fix del::after { transform: rotate(var(--strike-angle)) scaleX(1); }
+    .pen-fix ins,
+    .checklist li::before { clip-path: none; }
+    .circled__mark path { stroke-dashoffset: 0; }
+    .is-visible .pen-fix del::after,
+    .is-visible .pen-fix ins,
+    .is-visible .checklist li::before,
+    .is-visible .circled__mark path { animation: none; }
+}
+
+/* Capa */
+
+.cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    padding: 17cqi 12cqi 11cqi 17cqi;
+}
+
+.cover__kicker,
+.cover__foot {
+    margin: 0;
+    font-size: 2.3cqi;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.cover__name {
+    margin: 10cqi 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 16.5cqi;
+    line-height: .92;
+    letter-spacing: -.025em;
+}
+
+.cover__name em {
+    font-weight: 300;
+}
+
+.cover__role {
+    position: relative;
+    margin: 9cqi 0 0;
+    padding-top: 6cqi;
+    font-size: 4.3cqi;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.cover__role::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12cqi;
+    height: .5cqi;
+    background: var(--pen);
+}
+
+.cover__role .pen-fix {
+    --strike-angle: -62deg;
+    color: var(--ink);
+}
+
+.cover__role .pen-fix ins {
+    font-size: 1.75em;
+    bottom: 58%;
+}
+
+.cover__hint {
+    margin: auto 0 4cqi;
+    align-self: flex-end;
+    font-family: var(--font-hand);
+    font-weight: 500;
+    font-size: 5.6cqi;
+    color: var(--pen);
+    animation: hint-nudge 2.4s 2s ease-in-out infinite;
+}
+
+@keyframes hint-nudge {
+    0%, 100% { transform: rotate(-4deg) translateX(0); }
+    50% { transform: rotate(-4deg) translateX(1.4cqi); }
+}
+
+/* Contracapa */
+
+.cover--back {
+    padding: 18cqi 17cqi 13cqi 12cqi;
+}
+
+.back__blurb {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 5.6cqi;
+    line-height: 1.3;
+}
+
+.back__name {
+    margin: 7cqi 0 0;
+    font-size: 2.3cqi;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.barcode {
+    margin-top: auto;
+    align-self: flex-end;
+    width: 30cqi;
+    padding: 2.4cqi 2.8cqi 1.8cqi;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2cqi;
+}
+
+.barcode svg {
+    width: 100%;
+    height: 10cqi;
+    fill: var(--ink);
+}
+
+.barcode span {
+    font-family: var(--font-mono);
+    font-size: 1.9cqi;
+    text-align: center;
+    color: var(--ink);
+}
+
+/* Folha de rosto */
+
+.rosto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.rosto__author {
+    margin: 4cqi 0 0 !important;
+    font-size: 2.5cqi;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.rosto__title {
+    margin: 18cqi 0 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 12.5cqi;
+    line-height: .95;
+    letter-spacing: -.02em;
+}
+
+.rosto__title em {
+    color: var(--pen);
+}
+
+.rosto__sub {
+    margin-top: 6cqi !important;
+    font-style: italic;
+    font-size: 3.3cqi;
+    color: var(--ink-soft);
+}
+
+.rosto__imprint {
+    margin-top: auto;
+    font-size: 2.4cqi;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.rosto__imprint p {
+    margin: .3em 0 !important;
+}
+
+.ornament {
+    display: block;
+    margin-bottom: 2.5cqi;
+    font-size: 5cqi;
+    letter-spacing: 0;
+    color: var(--pen);
+}
+
+/* Ficha catalografica */
+
+.ficha {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-size: 2.65cqi;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.ficha__small {
+    font-size: .92em;
+}
+
+.ficha__credits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em 2.2em;
+    margin: .6em 0 2em;
+}
+
+.ficha__credits dt {
+    font-size: .82em;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.ficha__credits dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.ficha .pen-note {
+    margin-left: .2em;
+    font-size: 1.6em;
+}
+
+.cip__title {
+    margin: 0 0 .6em !important;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: .92em;
+    color: var(--ink);
+}
+
+.cip__box {
+    padding: 1em 1.2em;
+    border: 1px solid var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: .95em;
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.cip__box p {
+    margin: 0 !important;
+    hyphens: none;
+}
+
+.cip__indent {
+    text-indent: 2em;
+}
+
+.cip__box .cip__gap {
+    margin-top: .9em !important;
+}
+
+.ficha__rights {
+    margin: 2em 0 0 !important;
+    text-align: center;
+    font-size: .95em;
+}
+
+.ficha__rights strong {
+    color: var(--ink);
+}
+
+/* Sumario */
+
+.section-title {
+    margin: 0 0 6cqi;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 9.5cqi;
+    line-height: 1;
+    letter-spacing: -.015em;
+}
+
+.toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc__item button {
+    display: flex;
+    align-items: baseline;
+    gap: .6em;
+    width: 100%;
+    padding: .55em 0;
+    text-align: left;
+}
+
+.toc__num {
+    flex: none;
+    width: 1.2em;
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--pen);
+}
+
+.toc__label {
+    font-family: var(--font-display);
+    font-size: 1.18em;
+    transition: color .2s;
+}
+
+.toc__dots {
+    flex: 1;
+    min-width: 2em;
+    border-bottom: 1px dotted var(--ink-faint);
+    transform: translateY(-.3em);
+}
+
+.toc__page {
+    font-family: var(--font-display);
+    font-variant-numeric: oldstyle-nums;
+    color: var(--ink-soft);
+}
+
+.toc__item--sub button {
+    padding: .25em 0 .25em 1.8em;
+}
+
+.toc__item--sub .toc__label {
+    font-size: .95em;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.toc__item button:hover .toc__label {
+    color: var(--pen);
+}
+
+.pen-note--margin {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 5.4cqi;
+}
+
+/* Capitulos */
+
+/* abertura de capitulo desce um pouco na pagina, como no impresso */
+.chapter {
+    display: flex;
+    align-items: baseline;
+    gap: 3.5cqi;
+    margin-top: 8cqi;
+    margin-bottom: 7cqi;
+    padding-bottom: 4.5cqi;
+    border-bottom: 1px solid var(--rule);
+}
+
+.chapter__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 15cqi;
+    line-height: .75;
+    color: var(--pen);
+}
+
+.chapter__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 9.5cqi;
+    line-height: 1;
+    letter-spacing: -.015em;
+}
+
+.lead {
+    font-family: var(--font-display);
+    font-size: 1.3em;
+    line-height: 1.38;
+}
+
+.subhead {
+    margin: 0 0 1.1em;
+    font-size: 2.3cqi;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--pen);
+}
+
+.subhead--top {
+    margin-top: 1cqi;
+}
+
+.quote {
+    position: relative;
+    margin: 14cqi 0 0;
+    padding-top: 7cqi;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 6.6cqi;
+    line-height: 1.6;
+}
+
+.quote .pen-fix ins {
+    bottom: 62%;
+}
+
+.quote::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12cqi;
+    height: .5cqi;
+    background: var(--pen);
+}
+
+/* Foto (Sobre) */
+
+.photo {
+    position: absolute;
+    inset: 14cqi 11cqi 15cqi;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4cqi;
+}
+
+.photo img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+    object-position: 40% 35%;
+    border: 2cqi solid #fff;
+    box-shadow: 0 .4cqi 1.4cqi rgba(40, 25, 10, .25);
+    transform: rotate(-1.2deg);
+    filter: sepia(.1) saturate(.92);
+}
+
+.photo figcaption {
+    font-size: 2.6cqi;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink-soft);
+}
+
+/* Obras: estante na abertura */
+
+/* --cols/--rows vem do book.js (2 colunas ate 4 obras, 3 ate 9, depois 4). A altura da capa e o menor entre:
+   36cqi (o tamanho com 4 obras), o que sobra da pagina por fileira e o que cabe na largura da coluna.
+   78cqi x 113cqi = area util do .page__body (medida; muda se mexer no padding da pagina). */
+.shelf {
+    --cols: 2;
+    --rows: 2;
+    --col-gap: 6cqi;
+    --row-gap: 7cqi;
+    --title-h: 8cqi;    /* ate 2 linhas de titulo */
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: var(--row-gap) var(--col-gap);
+    height: 100%;
+    align-content: center;
+}
+
+.shelf[data-cols="3"],
+.shelf[data-cols="4"] {
+    --col-gap: 4cqi;
+    --row-gap: 5cqi;
+    --title-h: 9.4cqi;  /* ate 3 linhas na fonte menor */
+}
+
+.shelf__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.6cqi;
+    min-width: 0;
+    text-align: center;
+}
+
+.shelf__item img {
+    height: min(
+        36cqi,
+        calc((113cqi - (var(--rows) - 1) * var(--row-gap)) / var(--rows) - var(--title-h) - 2.6cqi),
+        calc((78cqi - (var(--cols) - 1) * var(--col-gap)) / var(--cols) * 1.4)
+    );
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;  /* capa mais larga que 2:3 corta em vez de achatar */
+    box-shadow: 0 .4cqi .8cqi rgba(0, 0, 0, .25), 0 2cqi 4cqi -1cqi rgba(40, 25, 10, .35);
+    transition: transform .3s ease;
+}
+
+.shelf__item:hover img {
+    transform: translateY(-1.2cqi) rotate(-1.5deg);
+}
+
+.shelf__item span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2.9cqi;
+    line-height: 1.25;
+    transition: color .2s;
+}
+
+.shelf[data-cols="3"] .shelf__item span,
+.shelf[data-cols="4"] .shelf__item span {
+    -webkit-line-clamp: 3;
+    font-size: 2.5cqi;
+}
+
+.shelf__item:hover span {
+    color: var(--pen);
+}
+
+/* Obras: capa (pagina da esquerda) */
+
+.obra-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5cqi;
+    text-align: center;
+}
+
+.obra-cover__genre {
+    margin: 0 !important;
+    font-size: 2.3cqi;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.book-cover {
+    position: relative;
+    height: 84cqi;
+    border-radius: 0 .5cqi .5cqi 0;
+    overflow: hidden;
+    box-shadow: 0 .5cqi 1cqi rgba(0, 0, 0, .25), 0 3cqi 6cqi -1cqi rgba(40, 25, 10, .4);
+}
+
+.book-cover img {
+    display: block;
+    height: 100%;
+    width: auto;
+}
+
+/* vinco da lombada na capa do livro */
+.book-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, .2) 0, rgba(255, 255, 255, .2) 1.2%, rgba(0, 0, 0, .06) 2.6%, transparent 6%, transparent 95%, rgba(0, 0, 0, .08) 100%);
+}
+
+.obra-cover__count {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 3cqi;
+    color: var(--ink-soft);
+}
+
+/* Obras: ficha (pagina da direita) */
+
+.obra {
+    display: flex;
+    flex-direction: column;
+}
+
+.obra__kicker {
+    margin: 0 0 2.5cqi !important;
+    font-size: 2.3cqi;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--pen);
+}
+
+.obra__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 8.4cqi;
+    line-height: 1.04;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+}
+
+.obra__subtitle {
+    margin: 1.8cqi 0 0 !important;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 4cqi;
+    line-height: 1.25;
+    color: var(--ink-soft);
+}
+
+/* lista rotulo | valor (obras, pesquisa) */
+.meta {
+    display: grid;
+    gap: 1.4cqi;
+    margin: 5cqi 0 0;
+    font-size: 3.1cqi;
+}
+
+.meta div {
+    display: grid;
+    grid-template-columns: 22cqi 1fr;
+}
+
+.meta dt {
+    padding-top: .25em;
+    font-size: .76em;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.meta dd {
+    margin: 0;
+}
+
+.meta.push-bottom {
+    padding-top: 4cqi;
+    border-top: 1px solid var(--rule);
+}
+
+/* numeros da abertura de Obras */
+.stats {
+    display: flex;
+    gap: 9cqi;
+    padding-top: 4cqi;
+    border-top: 1px solid var(--rule);
+}
+
+.stat__num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 12cqi;
+    line-height: 1;
+    color: var(--pen);
+}
+
+.stat__label {
+    font-size: 2.3cqi;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.obra__label {
+    margin: 5cqi 0 1.6cqi;
+    font-size: 2.3cqi;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.checklist--obra {
+    margin: 0;
+    font-size: 3.3cqi;
+    line-height: 1.4;
+}
+
+.obra__note {
+    margin: 3cqi 0 0 !important;
+    font-style: italic;
+    font-size: 3cqi;
+    color: var(--ink-soft);
+}
+
+.expediente {
+    margin-top: auto;
+    padding-top: 3cqi;
+    border-top: 1px solid var(--rule);
+    font-size: 2.65cqi;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.expediente .obra__label {
+    margin-top: 0;
+}
+
+.expediente p {
+    margin: 0 0 .5em;
+    hyphens: none;
+}
+
+.expediente b {
+    margin-right: .3em;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* Contato */
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact {
+    display: block;
+    padding: 4.5cqi 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+}
+
+.contact:first-child {
+    border-top: 1px solid var(--rule);
+}
+
+.contact__label {
+    display: block;
+    margin-bottom: 1.2cqi;
+    font-size: 2.3cqi;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.contact__value {
+    font-family: var(--font-display);
+    font-size: 5.2cqi;
+    line-height: 1.15;
+    transition: color .2s;
+}
+
+.contact__value::after {
+    content: ' →';
+    color: var(--pen);
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.contact:hover .contact__value {
+    color: var(--pen);
+}
+
+.contact:hover .contact__value::after {
+    opacity: 1;
+}
+
+.pen-note--sign {
+    align-self: flex-end;
+    margin-top: 9cqi;
+    font-size: 6.4cqi;
+    transform: rotate(-6deg);
+}

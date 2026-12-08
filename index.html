@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Leonan Paulino · Revisor de textos e assistente editorial</title>
+    <meta name="description" content="Portfólio de Leonan Paulino, revisor de textos e assistente editorial formado em Letras pela UNESP. Revisão, preparação de originais e assistência editorial.">
+    <meta name="theme-color" content="#211e1b">
+
+    <!-- //TODO: og:image + og:url quando tiver o endereco final (GitHub Pages ou dominio) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Leonan Paulino · Revisor de textos e assistente editorial">
+    <meta property="og:description" content="Portfólio editorial em formato de livro: obras, trajetória e contato.">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/book.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main class="stage">
+    <div class="book-stage" id="bookStage">
+        <div class="book" id="book">
+
+            <!-- Capa -->
+            <section class="page page--cover" data-density="hard" data-id="capa" data-plain>
+                <div class="cover">
+                    <p class="cover__kicker">Portfólio editorial</p>
+                    <h1 class="cover__name">Leonan<br><em>Paulino</em></h1>
+                    <p class="cover__role">Revi<span class="pen-fix"><del>z</del><ins>s</ins></span>or de textos<br>e assistente editorial</p>
+                    <p class="cover__hint">abra o livro <span aria-hidden="true">&rarr;</span></p>
+                    <p class="cover__foot">Edição do autor · 2026</p>
+                </div>
+            </section>
+
+            <!-- Guarda (verso da capa) -->
+            <section class="page page--endpaper" data-plain data-label="Guarda" aria-hidden="true"></section>
+
+            <!-- Folha de rosto -->
+            <section class="page" data-id="rosto" data-plain data-label="Folha de rosto">
+                <div class="page__body rosto">
+                    <p class="rosto__author">Leonan Paulino</p>
+                    <h2 class="rosto__title">Portfólio<br><em>editorial</em></h2>
+                    <p class="rosto__sub">revisão · preparação · assistência editorial</p>
+                    <div class="rosto__imprint">
+                        <span class="ornament" aria-hidden="true">❦</span>
+                        <p>edição do autor</p>
+                        <p>2026</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ficha catalografica do proprio portfolio -->
+            <section class="page" data-id="ficha" data-chapter="Créditos">
+                <div class="page__body ficha">
+                    <p>Copyright do texto © 2026 por Leonan Paulino</p>
+                    <p class="ficha__small">Grafia atualizada segundo o Acordo Ortográfico da Língua Portuguesa de 1990, que entrou em vigor no Brasil em 2009.</p>
+
+                    <dl class="ficha__credits">
+                        <div><dt>Texto</dt><dd>Leonan Paulino</dd></div>
+                        <div><dt>Preparação</dt><dd>Leonan Paulino</dd></div>
+                        <div><dt>Revisão</dt><dd>Leonan Paulino <span class="pen-note">quem mais?</span></dd></div>
+                    </dl>
+
+                    <div class="cip">
+                        <p class="cip__title">Dados Internacionais de Catalogação na Publicação (CIP)</p>
+                        <div class="cip__box">
+                            <p>Paulino, Leonan</p>
+                            <p class="cip__indent">Portfólio editorial / Leonan Paulino. — [S.l.] : edição do autor, 2026.</p>
+                            <p class="cip__indent"><span data-page-count>22</span> p. : il. color.</p>
+                            <p class="cip__indent cip__gap">1. Revisão de textos. 2. Preparação de originais. 3. Edição. I. Título.</p>
+                        </div>
+                    </div>
+
+                    <p class="ficha__rights">Todos os direitos desta edição reservados a<br><strong>Leonan Paulino</strong><br><span data-text="contato.email"></span></p>
+                </div>
+            </section>
+
+            <!-- Sumario (itens gerados no book.js) -->
+            <section class="page" data-id="sumario" data-chapter="Sumário">
+                <div class="page__body">
+                    <h2 class="section-title">Sumário</h2>
+                    <ol class="toc" data-toc></ol>
+                    <p class="pen-note pen-note--margin">comece por onde quiser</p>
+                </div>
+            </section>
+
+            <!-- 1 Sobre -->
+            <section class="page page--photo" data-id="sobre" data-chapter="Sobre">
+                <figure class="photo">
+                    <img data-src="sobre.foto" alt="Foto de Leonan Paulino" decoding="async">
+                    <figcaption data-text="sobre.legenda"></figcaption>
+                </figure>
+            </section>
+
+            <section class="page" data-chapter="Sobre">
+                <div class="page__body">
+                    <header class="chapter">
+                        <span class="chapter__num">1</span>
+                        <h2 class="chapter__title">Sobre</h2>
+                    </header>
+                    <p class="lead" data-text="sobre.destaque"></p>
+                    <div data-paras="sobre.texto"></div>
+                    <ul class="checklist" data-list="sobre.servicos"></ul>
+                </div>
+            </section>
+
+            <!-- 2 Trajetoria -->
+            <section class="page" data-id="trajetoria" data-chapter="Trajetória">
+                <div class="page__body page__body--flow">
+                    <header class="chapter">
+                        <span class="chapter__num">2</span>
+                        <h2 class="chapter__title">Trajetória</h2>
+                    </header>
+                    <h3 class="subhead">Pesquisa acadêmica</h3>
+                    <div data-paras="trajetoria.pesquisa"></div>
+                    <dl class="meta push-bottom" data-meta="trajetoria.dados"></dl>
+                </div>
+            </section>
+
+            <section class="page" data-chapter="Trajetória">
+                <div class="page__body page__body--flow">
+                    <h3 class="subhead subhead--top">Trajetória editorial</h3>
+                    <div data-paras="trajetoria.editorial"></div>
+                    <blockquote class="quote push-bottom" data-text="trajetoria.citacao"></blockquote>
+                </div>
+            </section>
+
+            <!-- 3 Obras (abertura; as paginas de cada obra sao geradas do js/obras.js e entram depois desta) -->
+            <section class="page" data-id="obras" data-chapter="Obras">
+                <div class="page__body page__body--flow">
+                    <header class="chapter">
+                        <span class="chapter__num">3</span>
+                        <h2 class="chapter__title">Obras</h2>
+                    </header>
+                    <p class="lead" data-text="obras.destaque"></p>
+                    <div data-paras="obras.texto"></div>
+                    <div class="stats push-bottom" data-obras-stats></div>
+                </div>
+            </section>
+
+            <section class="page" data-chapter="Obras" data-obras-end>
+                <div class="page__body">
+                    <div class="shelf" data-shelf></div>
+                </div>
+            </section>
+
+            <!-- 4 Contato -->
+            <section class="page" data-id="contato" data-chapter="Contato">
+                <div class="page__body">
+                    <header class="chapter">
+                        <span class="chapter__num">4</span>
+                        <h2 class="chapter__title">Contato</h2>
+                    </header>
+                    <p class="lead" data-text="contato.destaque"></p>
+                    <div data-paras="contato.texto"></div>
+                </div>
+            </section>
+
+            <!-- links (e-mail, WhatsApp, LinkedIn) gerados do content/textos.json -->
+            <section class="page" data-chapter="Contato">
+                <div class="page__body contacts" data-contacts>
+                    <p class="pen-note pen-note--sign" data-text="contato.assinatura"></p>
+                </div>
+            </section>
+
+            <!-- Contracapa -->
+            <section class="page page--cover page--back" data-density="hard" data-id="contracapa" data-plain>
+                <div class="cover cover--back">
+                    <p class="back__blurb" data-text="contracapa.texto"></p>
+                    <p class="back__name">Leonan Paulino</p>
+                    <div class="barcode" aria-hidden="true" data-barcode></div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <nav class="controls" aria-label="Navegação do livro">
+        <button class="controls__arrow" type="button" data-nav="prev" aria-label="Página anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="controls__link" type="button" data-goto="sumario">Sumário</button>
+        <span class="controls__info" data-page-info aria-live="polite"></span>
+        <button class="controls__link" type="button" data-goto="contato">Contato</button>
+        <button class="controls__arrow" type="button" data-nav="next" aria-label="Próxima página">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </nav>
+
+    <a class="credit" href="https://gamassis.pages.dev/" target="_blank" rel="noopener">site por <span class="credit__name">Gamassis</span></a>
+</main>
+
+<noscript>
+    <p class="noscript">Este portfólio precisa de JavaScript para virar as páginas. Contato: lgpsredator@gmail.com</p>
+</noscript>
+
+<script src="vendor/page-flip/page-flip.browser.js"></script>
+<!-- <script src="js/obras.js"></script>  obras foram pro content/obras.json (editavel pelo /editar.html) -->
+<script src="js/book.js"></script>
+</body>
+</html>

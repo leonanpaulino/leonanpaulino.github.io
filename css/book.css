@@ -1,0 +1,261 @@
+/* O livro: papel, capa dura, guarda, cabecalho/folio e os controles embaixo.
+   Tudo dentro da pagina e medido em cqi (1% da largura da pagina), entao escala junto com o livro. */
+
+.book-stage {
+    position: relative;
+    flex: none;
+}
+
+/* livro fechado: so meia largura ocupada, desloca 1/4 pra centralizar (data-closed vem do book.js) */
+.book-stage[data-closed="front"] {
+    transform: translateX(-25%);
+}
+
+.book-stage[data-closed="back"] {
+    transform: translateX(25%);
+}
+
+.book-stage.is-animated {
+    transition: transform .8s cubic-bezier(.4, 0, .2, 1);
+}
+
+.book {
+    visibility: hidden;
+}
+
+.book.is-ready {
+    visibility: visible;
+    animation: book-in .7s ease-out both;
+}
+
+@keyframes book-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Pagina */
+
+.page {
+    container-type: inline-size;
+    overflow: hidden;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    box-shadow: 0 2px 3px rgba(0, 0, 0, .25), 0 24px 40px -16px rgba(0, 0, 0, .7);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* sombra da lombada (o "vale" entre as duas paginas) */
+.page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.page--left::before {
+    background: linear-gradient(to left, rgba(70, 50, 25, .22) 0%, rgba(70, 50, 25, .07) 3.5%, transparent 11%),
+                linear-gradient(to right, rgba(255, 255, 255, .35) 0%, transparent 1.5%);
+}
+
+.page--right::before,
+.is-portrait .page--left::before {
+    background: linear-gradient(to right, rgba(70, 50, 25, .22) 0%, rgba(70, 50, 25, .07) 3.5%, transparent 11%),
+                linear-gradient(to left, rgba(255, 255, 255, .35) 0%, transparent 1.5%);
+}
+
+/* o StPageFlip so repassa clique se o alvo for o proprio <a>/<button>; filho clicado viraria a pagina */
+.page a *,
+.page button * {
+    pointer-events: none;
+}
+
+.page__body {
+    position: absolute;
+    inset: 14cqi 11cqi 14cqi;
+    font-size: 3.5cqi;
+    line-height: 1.6;
+}
+
+.page__head {
+    position: absolute;
+    top: 6cqi;
+    left: 11cqi;
+    right: 11cqi;
+    font-size: 2.2cqi;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.page__folio {
+    position: absolute;
+    bottom: 6cqi;
+    font-family: var(--font-display);
+    font-size: 3cqi;
+    color: var(--ink-soft);
+    font-variant-numeric: oldstyle-nums;
+}
+
+.page--left .page__head,
+.page--left .page__folio {
+    text-align: left;
+    left: 11cqi;
+}
+
+.page--right .page__head {
+    text-align: right;
+}
+
+.page--right .page__folio {
+    right: 11cqi;
+}
+
+/* Capa dura (capa e contracapa) */
+
+.page--cover {
+    background-color: var(--cloth);
+    background-image:
+        repeating-linear-gradient(0deg, rgba(90, 70, 40, .045) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(90, 70, 40, .035) 0 1px, transparent 1px 4px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, .3), 0 30px 50px -18px rgba(0, 0, 0, .8);
+}
+
+/* lombada: faixa mais escura na borda que encosta no miolo */
+.page--cover::before {
+    background: linear-gradient(to right, var(--cloth-edge) 0%, rgba(216, 204, 179, .6) 4%, rgba(255, 255, 255, .25) 5.5%, transparent 9%);
+}
+
+.page--back::before {
+    background: linear-gradient(to left, var(--cloth-edge) 0%, rgba(216, 204, 179, .6) 4%, rgba(255, 255, 255, .25) 5.5%, transparent 9%);
+}
+
+/* moldura em baixo-relevo */
+.page--cover::after {
+    content: '';
+    position: absolute;
+    inset: 5cqi 5cqi 5cqi 9cqi;
+    border: 1px solid rgba(90, 70, 40, .14);
+    box-shadow: 1px 1px 0 rgba(255, 255, 255, .5);
+    pointer-events: none;
+}
+
+.page--back::after {
+    inset: 5cqi 9cqi 5cqi 5cqi;
+}
+
+/* Guarda: papel mais escuro com marcas de revisao espalhadas */
+
+.page--endpaper {
+    background-color: var(--paper-deep);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23b23a2b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='.22'%3E%3Cpath d='M14 34l7-13 7 13'/%3E%3Cpath d='M82 22c5-9 16-6 13 3s-14 6-8-3l12-10'/%3E%3Cpath d='M30 96l24-6'/%3E%3Cpath d='M100 84c-6 0-6 12 0 12s6 12 0 12'/%3E%3Cpath d='M62 58l8 8m0-8l-8 8'/%3E%3Ctext x='108' y='60' fill='%23b23a2b' stroke='none' font-family='Georgia,serif' font-size='18'%3E%C2%B6%3C/text%3E%3Ctext x='18' y='130' fill='%23b23a2b' stroke='none' font-family='Georgia,serif' font-size='16'%3E%C2%A7%3C/text%3E%3C/svg%3E");
+    background-size: 26cqi 26cqi;
+}
+
+/* Controles */
+
+/* colunas fixas: o texto do meio muda de tamanho a cada pagina e nao pode empurrar os botoes */
+.controls {
+    display: grid;
+    grid-template-columns: 42px 90px 200px 90px 42px;
+    align-items: center;
+    justify-items: center;
+    gap: 8px;
+    color: var(--on-desk-soft);
+    font-size: 14px;
+}
+
+.controls__arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(233, 225, 210, .18);
+    display: grid;
+    place-items: center;
+    transition: color .2s, border-color .2s, opacity .2s;
+}
+
+.controls__arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.controls__arrow:hover:not(:disabled) {
+    color: var(--on-desk);
+    border-color: rgba(233, 225, 210, .5);
+}
+
+.controls__arrow:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+.controls__link {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    padding: 8px 4px;
+    transition: color .2s;
+}
+
+.controls__link:hover {
+    color: var(--on-desk);
+}
+
+.controls__info {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--on-desk);
+}
+
+/* credito do estudio, discreto no canto da mesa */
+.credit {
+    position: fixed;
+    right: 18px;
+    bottom: 14px;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--on-desk-soft);
+    text-decoration: none;
+    opacity: .55;
+    transition: opacity .2s;
+}
+
+.credit:hover,
+.credit:focus-visible {
+    opacity: 1;
+}
+
+.credit__name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: .02em;
+    text-transform: none;
+    color: var(--on-desk);
+}
+
+@media (max-width: 560px) {
+    .controls {
+        grid-template-columns: 42px 190px 42px;
+    }
+
+    .controls__link {
+        display: none;
+    }
+}

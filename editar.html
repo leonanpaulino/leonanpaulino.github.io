@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Editar portfólio · Leonan Paulino</title>
+    <meta name="theme-color" content="#211e1b">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="editor">
+
+<!-- Login -->
+<section class="ed-login" data-view="login">
+    <form class="ed-login__card" data-login>
+        <p class="ed-kicker">Portfólio editorial</p>
+        <h1 class="ed-login__title">Área do <em>Leonan</em></h1>
+        <label class="ed-field">
+            <span class="ed-field__label">Senha</span>
+            <input type="password" name="senha" autocomplete="current-password" required autofocus>
+        </label>
+        <button class="ed-btn ed-btn--primary" type="submit">Entrar</button>
+        <p class="ed-login__error" data-login-error hidden></p>
+    </form>
+</section>
+
+<!-- Editor -->
+<section class="ed-app" data-view="app" hidden>
+    <header class="ed-bar">
+        <div class="ed-bar__title">
+            <span class="ed-kicker">Editando</span>
+            <span>Portfólio do Leonan</span>
+        </div>
+        <p class="ed-bar__status" data-status aria-live="polite"></p>
+        <div class="ed-bar__actions">
+            <button class="ed-btn" type="button" data-act="preview">Pré-visualizar</button>
+            <button class="ed-btn ed-btn--primary" type="button" data-act="publish">Publicar</button>
+            <button class="ed-btn ed-btn--ghost" type="button" data-act="logout">Sair</button>
+        </div>
+    </header>
+
+    <main class="ed-main">
+        <div class="ed-alert" data-alert hidden></div>
+
+        <details class="ed-help">
+            <summary>Como escrever</summary>
+            <ul>
+                <li><code>*texto*</code> vira <em>itálico</em>.</li>
+                <li><code>[errado|certo]</code> vira uma correção de caneta vermelha: risca o errado e escreve o certo por cima.</li>
+                <li>Linha em branco separa parágrafos.</li>
+                <li>Seu nome no expediente é circulado sozinho.</li>
+                <li>Nada vai pro ar até você clicar em <strong>Publicar</strong>. Depois disso o site atualiza em cerca de 1 minuto.</li>
+            </ul>
+        </details>
+
+        <div data-editor></div>
+    </main>
+</section>
+
+<!-- Pre-visualizacao: o proprio livro num iframe, recebendo o rascunho -->
+<div class="ed-preview" data-preview aria-hidden="true">
+    <div class="ed-preview__bar">
+        <span>Pré-visualização <span class="ed-preview__note">(ainda não publicado)</span></span>
+        <button class="ed-btn ed-btn--ghost" type="button" data-act="close-preview">Fechar</button>
+    </div>
+    <iframe class="ed-preview__frame" title="Pré-visualização do livro" data-frame></iframe>
+</div>
+
+<script src="js/editor.js"></script>
+</body>
+</html>

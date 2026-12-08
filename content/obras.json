@@ -1,0 +1,85 @@
+{
+    "obras": [
+        {
+            "id": "a-gameleira",
+            "titulo": "A Gameleira",
+            "subtitulo": "",
+            "autor": "Milton Avelar de Carvalho",
+            "editora": "Edições Guará",
+            "edicao": "1ª edição, 2026",
+            "genero": "Memórias",
+            "capa": "assets/img/capas/a-gameleira.jpg",
+            "papel": [
+                "Preparação e revisão de texto",
+                "Participação na criação da primeira orelha"
+            ],
+            "expediente": [
+                { "funcao": "Preparação", "nomes": "Isabela Godoy, Katarina Moreno, Leonan Paulino" },
+                { "funcao": "Revisão", "nomes": "Leonan Paulino" },
+                { "funcao": "Capa", "nomes": "Eduardo Schloesser" },
+                { "funcao": "Direção de arte", "nomes": "Ana Beatriz Prado, Bruna Nery" }
+            ],
+            "nota": ""
+        },
+        {
+            "id": "catarse",
+            "titulo": "Catarse",
+            "subtitulo": "A redenção de Ezequiel Santiago",
+            "autor": "Milton Avelar de Carvalho",
+            "editora": "Edições Guará",
+            "edicao": "1ª edição, 2026",
+            "genero": "Romance",
+            "capa": "assets/img/capas/catarse.jpg",
+            "papel": [
+                "Revisão de texto",
+                "Participação na direção de arte da capa"
+            ],
+            "expediente": [
+                { "funcao": "Preparação", "nomes": "Isabella Barbosa" },
+                { "funcao": "Revisão", "nomes": "Ana Karolina Silva, Leonan Paulino" },
+                { "funcao": "Direção de arte", "nomes": "Ana Beatriz Prado, Ana Karolina Silva, Bruna Nery, Leonan Paulino" },
+                { "funcao": "Capa", "nomes": "Eduardo Schloesser" }
+            ],
+            "nota": ""
+        },
+        {
+            "id": "diario-do-esquizofrenico",
+            "titulo": "Diário do Esquizofrênico",
+            "subtitulo": "Seleção do irreal",
+            "autor": "Mehmet Altınok",
+            "editora": "Edições Guará",
+            "edicao": "Edição bilíngue, 2026",
+            "genero": "Poesia",
+            "capa": "assets/img/capas/diario-do-esquizofrenico.png",
+            "papel": [
+                "Preparação do texto, garantindo coesão, clareza, correção e fluidez da leitura"
+            ],
+            "expediente": [
+                { "funcao": "Preparação", "nomes": "Leonan Paulino, Maria Thaís" },
+                { "funcao": "Revisão", "nomes": "Isabella Barbosa, Pablo Santos" },
+                { "funcao": "Tradução", "nomes": "Arslan Fatih, Pablo Santos" },
+                { "funcao": "Capa", "nomes": "Eduardo Schloesser" }
+            ],
+            "nota": ""
+        },
+        {
+            "id": "catarina-aqui-e-acola",
+            "titulo": "Catarina Aqui e Acolá",
+            "subtitulo": "ou Dentro da Televisão ou Fora Dela",
+            "autor": "Daniel Heldt Urban",
+            "editora": "Edições Guará",
+            "edicao": "2ª edição, 2026",
+            "genero": "Literatura juvenil",
+            "capa": "assets/img/capas/catarina-aqui-e-acola.jpg",
+            "papel": [
+                "Revisão de texto"
+            ],
+            "expediente": [
+                { "funcao": "Revisão", "nomes": "Isabela Godoy, Leonan Paulino" },
+                { "funcao": "Capa e ilustrações", "nomes": "Kiko Garcia" },
+                { "funcao": "Direção de arte", "nomes": "Giullia Macedo" }
+            ],
+            "nota": "Edição limitada, diferente da edição original."
+        }
+    ]
+}

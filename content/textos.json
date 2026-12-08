@@ -1,0 +1,38 @@
+{
+    "sobre": {
+        "foto": "assets/img/leonan-congresso.jpg",
+        "legenda": "No XXXIV Congresso de Iniciação Científica, ao lado do pôster da pesquisa sobre francês instrumental.",
+        "destaque": "Sou revisor de textos e assistente editorial, formado em Letras — Português/Francês pela UNESP, campus de Assis.",
+        "texto": "Atuo na área desde 2022, entre a pesquisa acadêmica, trabalhos como freelancer e a editora Edições Guará.",
+        "servicos": [
+            "Revisão de textos",
+            "Preparação de originais",
+            "Assistência editorial"
+        ]
+    },
+    "trajetoria": {
+        "pesquisa": "Iniciação científica sobre *Francês Instrumental para o Québec*, desenvolvida ao longo de dois anos, com atuação em investigação, escrita e revisão.\n\nApresentação do trabalho no XXXIV Congresso de Iniciação Científica (CIC).",
+        "dados": [
+            { "rotulo": "Instituição", "valor": "UNESP, campus de Assis" },
+            { "rotulo": "Duração", "valor": "Dois anos" },
+            { "rotulo": "Evento", "valor": "XXXIV CIC" }
+        ],
+        "editorial": "Experiência acadêmica, trabalhos como freelancer e atuação na editora Edições Guará, com preparação de originais, revisão de texto e participação na direção de arte de livros publicados.",
+        "citacao": "A boa revisão é aquela que ningu[em|ém] percebe."
+    },
+    "obras": {
+        "destaque": "Algumas obras em que trabalhei.",
+        "texto": "Livros publicados pela Edições Guará, entre preparação de originais, revisão de texto e direção de arte."
+    },
+    "contato": {
+        "destaque": "Vamos conversar sobre o seu projeto.",
+        "texto": "Revisão, preparação de originais ou um olhar atento sobre o seu texto antes de ele chegar ao leitor.",
+        "email": "lgpsredator@gmail.com",
+        "whatsapp": "5517991936619",
+        "linkedin": "https://www.linkedin.com/in/leonan-gabriel-158279286",
+        "assinatura": "até breve!"
+    },
+    "contracapa": {
+        "texto": "Revisão de textos, preparação de originais e assistência editorial, com o cuidado de quem lê cada palavra duas vezes."
+    }
+}
