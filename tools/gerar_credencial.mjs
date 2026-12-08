@@ -122,7 +122,10 @@ function parseArgs(list) {
     return result;
 }
 
-//pergunta no terminal; hidden = nao ecoa o que e digitado (senha/token)
+//pergunta no terminal; hidden = mostra * no lugar do que e digitado (senha/token)
+//A versao antiga mutava o readline trocando rl._writeToOutput: no Node 24 o readline usa um simbolo interno,
+//o override nao pega e o prompt ainda era apagado pelo refresh da linha. Aqui le em raw mode, sem readline.
+/*
 function ask(question, hidden = false) {
     return new Promise(resolve => {
         const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY });
@@ -133,6 +136,60 @@ function ask(question, hidden = false) {
             if (hidden) process.stdout.write('\n');
             resolve(answer);
         });
+    });
+}
+*/
+function ask(question, hidden = false) {
+    //sem terminal (entrada redirecionada) ou pergunta normal: readline simples
+    if (!hidden || !process.stdin.isTTY) {
+        return new Promise(resolve => {
+            const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: false });
+            process.stdout.write(question);
+            rl.once('line', answer => {
+                rl.close();
+                resolve(answer);
+            });
+        });
+    }
+
+    return new Promise(resolve => {
+        const stdin = process.stdin;
+        let value = [];     //array de caracteres: backspace tira um acento inteiro, nao meio
+        process.stdout.write(question);
+        stdin.setRawMode(true);
+        stdin.setEncoding('utf8');
+        stdin.resume();
+        stdin.on('data', onData);
+
+        function onData(chunk) {
+            //tira sequencias de controle (setas, colagem com bracketed paste)
+            for (const ch of chunk.replace(/\x1b\[[0-9;]*[~A-Za-z]/g, '')) {
+                if (ch === '\r' || ch === '\n') return finish();
+                if (ch === '\u0003') {   //Ctrl+C
+                    stdin.setRawMode(false);
+                    process.stdout.write('\n');
+                    process.exit(130);
+                }
+                if (ch === '\u0008' || ch === '\u007f') {
+                    if (value.length) {
+                        value.pop();
+                        process.stdout.write('\b \b');
+                    }
+                    continue;
+                }
+                if (ch < ' ') continue;
+                value.push(ch);
+                process.stdout.write('*');
+            }
+        }
+
+        function finish() {
+            stdin.removeListener('data', onData);
+            stdin.setRawMode(false);
+            stdin.pause();
+            process.stdout.write('\n');
+            resolve(value.join(''));
+        }
     });
 }
 
