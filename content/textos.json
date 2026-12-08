@@ -13,9 +13,18 @@
     "trajetoria": {
         "pesquisa": "Iniciação científica sobre *Francês Instrumental para o Québec*, desenvolvida ao longo de dois anos, com atuação em investigação, escrita e revisão.\n\nApresentação do trabalho no XXXIV Congresso de Iniciação Científica (CIC).",
         "dados": [
-            { "rotulo": "Instituição", "valor": "UNESP, campus de Assis" },
-            { "rotulo": "Duração", "valor": "Dois anos" },
-            { "rotulo": "Evento", "valor": "XXXIV CIC" }
+            {
+                "rotulo": "Instituição",
+                "valor": "UNESP, campus de Assis"
+            },
+            {
+                "rotulo": "Duração",
+                "valor": "Dois anos"
+            },
+            {
+                "rotulo": "Evento",
+                "valor": "XXXIV CIC"
+            }
         ],
         "editorial": "Experiência acadêmica, trabalhos como freelancer e atuação na editora Edições Guará, com preparação de originais, revisão de texto e participação na direção de arte de livros publicados.",
         "citacao": "A boa revisão é aquela que ningu[em|ém] percebe."
@@ -29,7 +38,7 @@
         "texto": "Revisão, preparação de originais ou um olhar atento sobre o seu texto antes de ele chegar ao leitor.",
         "email": "lgpsredator@gmail.com",
         "whatsapp": "5517991936619",
-        "linkedin": "https://www.linkedin.com/in/leonan-gabriel-158279286",
+        "linkedin": "https://www.linkedin.com/in/leonangabriel1606/",
         "assinatura": "até breve!"
     },
     "contracapa": {

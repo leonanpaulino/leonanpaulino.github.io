@@ -14,10 +14,22 @@
                 "Participação na criação da primeira orelha"
             ],
             "expediente": [
-                { "funcao": "Preparação", "nomes": "Isabela Godoy, Katarina Moreno, Leonan Paulino" },
-                { "funcao": "Revisão", "nomes": "Leonan Paulino" },
-                { "funcao": "Capa", "nomes": "Eduardo Schloesser" },
-                { "funcao": "Direção de arte", "nomes": "Ana Beatriz Prado, Bruna Nery" }
+                {
+                    "funcao": "Preparação",
+                    "nomes": "Isabela Godoy, Katarina Moreno, Leonan Paulino"
+                },
+                {
+                    "funcao": "Revisão",
+                    "nomes": "Leonan Paulino"
+                },
+                {
+                    "funcao": "Capa",
+                    "nomes": "Eduardo Schloesser"
+                },
+                {
+                    "funcao": "Direção de arte",
+                    "nomes": "Ana Beatriz Prado, Bruna Nery"
+                }
             ],
             "nota": ""
         },
@@ -35,10 +47,22 @@
                 "Participação na direção de arte da capa"
             ],
             "expediente": [
-                { "funcao": "Preparação", "nomes": "Isabella Barbosa" },
-                { "funcao": "Revisão", "nomes": "Ana Karolina Silva, Leonan Paulino" },
-                { "funcao": "Direção de arte", "nomes": "Ana Beatriz Prado, Ana Karolina Silva, Bruna Nery, Leonan Paulino" },
-                { "funcao": "Capa", "nomes": "Eduardo Schloesser" }
+                {
+                    "funcao": "Preparação",
+                    "nomes": "Isabella Barbosa"
+                },
+                {
+                    "funcao": "Revisão",
+                    "nomes": "Ana Karolina Silva, Leonan Paulino"
+                },
+                {
+                    "funcao": "Direção de arte",
+                    "nomes": "Ana Beatriz Prado, Ana Karolina Silva, Bruna Nery, Leonan Paulino"
+                },
+                {
+                    "funcao": "Capa",
+                    "nomes": "Eduardo Schloesser"
+                }
             ],
             "nota": ""
         },
@@ -55,10 +79,22 @@
                 "Preparação do texto, garantindo coesão, clareza, correção e fluidez da leitura"
             ],
             "expediente": [
-                { "funcao": "Preparação", "nomes": "Leonan Paulino, Maria Thaís" },
-                { "funcao": "Revisão", "nomes": "Isabella Barbosa, Pablo Santos" },
-                { "funcao": "Tradução", "nomes": "Arslan Fatih, Pablo Santos" },
-                { "funcao": "Capa", "nomes": "Eduardo Schloesser" }
+                {
+                    "funcao": "Preparação",
+                    "nomes": "Leonan Paulino, Maria Thaís"
+                },
+                {
+                    "funcao": "Revisão",
+                    "nomes": "Isabella Barbosa, Pablo Santos"
+                },
+                {
+                    "funcao": "Tradução",
+                    "nomes": "Arslan Fatih, Pablo Santos"
+                },
+                {
+                    "funcao": "Capa",
+                    "nomes": "Eduardo Schloesser"
+                }
             ],
             "nota": ""
         },
@@ -75,9 +111,18 @@
                 "Revisão de texto"
             ],
             "expediente": [
-                { "funcao": "Revisão", "nomes": "Isabela Godoy, Leonan Paulino" },
-                { "funcao": "Capa e ilustrações", "nomes": "Kiko Garcia" },
-                { "funcao": "Direção de arte", "nomes": "Giullia Macedo" }
+                {
+                    "funcao": "Revisão",
+                    "nomes": "Isabela Godoy, Leonan Paulino"
+                },
+                {
+                    "funcao": "Capa e ilustrações",
+                    "nomes": "Kiko Garcia"
+                },
+                {
+                    "funcao": "Direção de arte",
+                    "nomes": "Giullia Macedo"
+                }
             ],
             "nota": "Edição limitada, diferente da edição original."
         }
