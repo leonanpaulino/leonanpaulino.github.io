@@ -95,5 +95,6 @@ Dá pra mandar o link de um livro específico, por exemplo `…/#obra/catarse`.
 
 1. Criar o repositório e subir os arquivos (o `.nojekyll` vai junto: serve os arquivos como estão).
 2. Settings → Pages → Source: *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-3. Com o endereço final, preencher `og:url` e `og:image` no `index.html` (prévia no LinkedIn/WhatsApp).
+3. `og:url`, `og:image` e `canonical` no `index.html` apontam pro endereço do Pages
+   (https://zavidassis.github.io/leonan-portfolio/); trocar se o site for pra um domínio próprio.
 4. Configurar o editor (seção acima).
