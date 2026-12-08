@@ -54,14 +54,15 @@ que deixa de ser usada sai do repositório (continua no histórico do git).
 
 ### Configurar (uma vez, e de novo quando a chave vencer ou a senha mudar)
 
-1. **Criar a chave no GitHub** (conta dona do repositório): Settings → Developer settings → Personal access
+1. **Criar a chave no GitHub** (logado na conta dona da organização): Settings → Developer settings → Personal access
    tokens → *Fine-grained tokens* → Generate new token.
+   - Resource owner: a organização `leonanpaulino` (não a conta pessoal; dono da organização não precisa de aprovação).
    - Repository access: *Only select repositories* → só este repositório.
    - Permissions → Repository permissions → **Contents: Read and write** (o resto fica como está).
    - Expiration: a mais longa que der (1 ano) e anotar a data.
 2. **Gerar a credencial** na raiz do projeto:
    ```
-   node tools/gerar_credencial.mjs -repo dono/repositorio
+   node tools/gerar_credencial.mjs -repo leonanpaulino/leonanpaulino.github.io
    ```
    Pede a chave e a senha (duas vezes), sem mostrar na tela. Confere se a chave enxerga o repositório
    (`-nocheck` pula) e mostra quantos caracteres e quais acentos leu da senha: se o número não bater, o
@@ -94,7 +95,9 @@ Dá pra mandar o link de um livro específico, por exemplo `…/#obra/catarse`.
 ## Publicar no GitHub Pages
 
 1. Criar o repositório e subir os arquivos (o `.nojekyll` vai junto: serve os arquivos como estão).
+   O repositório se chama `leonanpaulino.github.io`, na organização `leonanpaulino`: com esse nome o
+   Pages publica na raiz (https://leonanpaulino.github.io/) em vez de numa subpasta.
 2. Settings → Pages → Source: *Deploy from a branch*, branch `main`, pasta `/ (root)`.
 3. `og:url`, `og:image` e `canonical` no `index.html` apontam pro endereço do Pages
-   (https://zavidassis.github.io/leonan-portfolio/); trocar se o site for pra um domínio próprio.
+   (https://leonanpaulino.github.io/); trocar se o site for pra um domínio próprio.
 4. Configurar o editor (seção acima).

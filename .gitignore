@@ -1,5 +1,7 @@
 # local / ferramentas
 .claude/
+# guia em PDF + prints (guia/gerar_guia.mjs); fica so local, o repositorio e publico
+guia/
 __pycache__/
 *.pyc
 
