@@ -1,9 +1,16 @@
 /* O livro: papel, capa dura, guarda, cabecalho/folio e os controles embaixo.
    Tudo dentro da pagina e medido em cqi (1% da largura da pagina), entao escala junto com o livro. */
 
+/* a pagina nao rola; sem isso o swipe pra baixo no celular dispara o "puxar pra atualizar" do navegador */
+html,
+body {
+    overscroll-behavior: none;
+}
+
 .book-stage {
     position: relative;
     flex: none;
+    touch-action: pan-y pinch-zoom;     /* swipe horizontal fica com o book.js, zoom de pinca continua */
 }
 
 /* livro fechado: so meia largura ocupada, desloca 1/4 pra centralizar (data-closed vem do book.js) */

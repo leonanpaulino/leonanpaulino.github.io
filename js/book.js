@@ -16,6 +16,8 @@
     const CHROME_H = 150;               //altura reservada pros controles + respiro
     const OWNER = 'Leonan Paulino';
     const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const TOUCH = window.matchMedia('(pointer: coarse)').matches;     //celular/tablet: vira por swipe, nao pelo arrasto do StPageFlip
+    const SWIPE_MIN = 40;               //px na horizontal pra contar como swipe (e mais horizontal que vertical)
     const PREVIEW = new URLSearchParams(location.search).has('preview') && window.parent !== window;
 
     // Components
@@ -333,6 +335,7 @@
             flippingTime: REDUCED_MOTION ? 1 : 900,
             mobileScrollSupport: false,
             disableFlipByClick: true,   //clique so vira nos cantos; no meio da pagina e pra ler/clicar link
+            useMouseEvents: !TOUCH,     //toque: o bindSwipe cuida; o arrasto da lib dobrava a pagina a partir do dedo
             startPage: indexOfId(currentHashId()) || 0,
         });
 
@@ -432,16 +435,49 @@
         });
 
         window.addEventListener('hashchange', () => goTo(currentHashId()));
+        if (TOUCH) bindSwipe();
+    }
+
+    //toque: o gesto so decide a direcao (esquerda = proxima, direita = anterior) e a virada e a animada de sempre.
+    //O arrasto do StPageFlip no retrato dobrava a pagina a partir do dedo e so voltava comecando na borda esquerda.
+    //Listeners passivos: o toque em link/botao continua sendo clique normal.
+    function bindSwipe() {
+        let start = null;
+        stage.addEventListener('touchstart', e => {
+            start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { passive: true });
+        stage.addEventListener('touchend', e => {
+            if (!start || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - start.x;
+            const dy = e.changedTouches[0].clientY - start.y;
+            start = null;
+            if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+            dx < 0 ? next() : prev();
+        }, { passive: true });
+        stage.addEventListener('touchcancel', () => start = null);
     }
 
     function next() {
-        REDUCED_MOTION ? pageFlip.turnToNextPage() : pageFlip.flipNext('bottom');
+        REDUCED_MOTION ? pageFlip.turnToNextPage() : animated(() => pageFlip.flipNext('bottom'));
         if (REDUCED_MOTION) onPageChanged();
     }
 
     function prev() {
-        REDUCED_MOTION ? pageFlip.turnToPrevPage() : pageFlip.flipPrev('bottom');
+        REDUCED_MOTION ? pageFlip.turnToPrevPage() : animated(() => pageFlip.flipPrev('bottom'));
         if (REDUCED_MOTION) onPageChanged();
+    }
+
+    //O StPageFlip aplica o disableFlipByClick tambem nas viradas por codigo, e no retrato o ponto que o flipPrev
+    //mira (x = 10px do livro) cai FORA da pagina: voltar (botao, teclado, sumario pra tras) nao fazia nada no celular.
+    //Libera so durante a chamada; a checagem e sincrona, no comeco do flip, entao o clique no meio da pagina segue travado.
+    function animated(fn) {
+        const settings = pageFlip.getSettings();
+        settings.disableFlipByClick = false;
+        try {
+            fn();
+        } finally {
+            settings.disableFlipByClick = true;
+        }
     }
 
     function goTo(id) {
@@ -455,7 +491,7 @@
             pageFlip.turnToPage(index);
             onPageChanged();
         } else {
-            pageFlip.flip(index, 'bottom');
+            animated(() => pageFlip.flip(index, 'bottom'));
         }
     }
 
