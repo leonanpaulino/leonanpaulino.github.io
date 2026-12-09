@@ -35,11 +35,12 @@
             <!-- Capa -->
             <section class="page page--cover" data-density="hard" data-id="capa" data-plain>
                 <div class="cover">
-                    <p class="cover__kicker">Portfólio editorial</p>
-                    <h1 class="cover__name">Leonan<br><em>Paulino</em></h1>
-                    <p class="cover__role">Revi<span class="pen-fix"><del>z</del><ins>s</ins></span>or de textos<br>e assistente editorial</p>
+                    <!-- textos vem de content/textos.json (capa.*); o que esta aqui e so o fallback antes do JS -->
+                    <p class="cover__kicker" data-text="capa.chamada">Portfólio editorial</p>
+                    <h1 class="cover__name" data-text="capa.nome">Leonan<br><em>Paulino</em></h1>
+                    <p class="cover__role" data-text="capa.funcao">Revi<span class="pen-fix pen-fix--slash"><del>z</del><ins>s</ins></span>or de textos<br>e assistente editorial</p>
                     <p class="cover__hint">abra o livro <span aria-hidden="true">&rarr;</span></p>
-                    <p class="cover__foot">Edição do autor · 2026</p>
+                    <p class="cover__foot" data-text="capa.rodape">Edição do autor · 2026</p>
                 </div>
             </section>
 

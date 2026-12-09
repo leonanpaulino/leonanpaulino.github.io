@@ -239,8 +239,9 @@
     background: var(--pen);
 }
 
+/* o angulo vem do .pen-fix / .pen-fix--slash (uma letra = barra), igual ao resto do livro; a capa agora e editavel */
 .cover__role .pen-fix {
-    --strike-angle: -62deg;
+    /* --strike-angle: -62deg; */
     color: var(--ink);
 }
 

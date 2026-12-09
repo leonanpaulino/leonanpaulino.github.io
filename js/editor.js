@@ -18,6 +18,12 @@
 
     //formularios dos textos, na ordem do livro; path relativo ao content/textos.json
     const TEXT_SECTIONS = [
+        { id: 'capa', title: 'Capa', fields: [
+            { path: 'capa.chamada', type: 'text', label: 'Linha de cima', hint: 'Letras pequenas, acima do nome.' },
+            { path: 'capa.nome', type: 'textarea', rows: 2, label: 'Nome', hint: 'Cada linha aqui é uma linha na capa; *entre asteriscos* fica mais fino, em itálico. Curto: o nome sai bem grande.' },
+            { path: 'capa.funcao', type: 'textarea', rows: 2, label: 'Profissão', hint: 'Cada linha aqui é uma linha na capa. [errado|certo] faz a correção de caneta vermelha.' },
+            { path: 'capa.rodape', type: 'text', label: 'Rodapé', hint: 'Letras pequenas, no pé da capa.' },
+        ] },
         { id: 'sobre', title: 'Sobre', fields: [
             { path: 'sobre.foto', type: 'image', kind: 'foto', label: 'Foto' },
             { path: 'sobre.legenda', type: 'textarea', rows: 2, label: 'Legenda da foto' },
